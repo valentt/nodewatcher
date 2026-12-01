@@ -747,7 +747,9 @@
                 </div>
             </div>
 
-            <!-- Registration -->
+            <!-- Registration (only when django-registration is installed) -->
+            {% url 'admin:registration_registrationprofile_changelist' as registration_url %}
+            {% if registration_url %}
             <div class="nw-module">
                 <div class="nw-module-header">
                     <div class="nw-module-icon">
@@ -759,11 +761,12 @@
                     </div>
                 </div>
                 <div class="nw-module-body">
-                    <a href="{% url 'admin:registration_registrationprofile_changelist' %}" class="nw-module-link">
+                    <a href="{{ registration_url }}" class="nw-module-link">
                         <span class="nw-module-link-text">{% trans 'Registration Profiles' %}</span>
                     </a>
                 </div>
             </div>
+            {% endif %}
         </div>
     </div>
 </div>

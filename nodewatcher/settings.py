@@ -801,11 +801,19 @@ CSRF_COOKIE_SECURE = not DEBUG  # HTTPS only in production
 CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SAMESITE = 'Lax'  # CSRF protection
 
+# Reverse proxy (Caddy, nginx) terminating HTTPS. Independent of DEBUG, so a demo
+# running with DEBUG=true behind an HTTPS proxy still passes Django's CSRF Origin check.
+# DJANGO_CSRF_TRUSTED_ORIGINS: comma-separated, with scheme, e.g. 'https://nodes.example.org'.
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()]
+# DJANGO_SECURE_PROXY_SSL_HEADER: trust X-Forwarded-Proto from the proxy (default on in production).
+# Enable only when the app is reachable exclusively through a proxy that sets this header.
+if os.environ.get('DJANGO_SECURE_PROXY_SSL_HEADER', 'False' if DEBUG else 'True').lower() in ('true', '1', 'yes'):
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
 # Security headers (when not in DEBUG mode)
 if not DEBUG:
     # HTTPS settings
     SECURE_SSL_REDIRECT = os.environ.get('SECURE_SSL_REDIRECT', 'True').lower() in ('true', '1', 'yes')
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
     # HSTS (HTTP Strict Transport Security)
     SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '31536000'))  # 1 year
