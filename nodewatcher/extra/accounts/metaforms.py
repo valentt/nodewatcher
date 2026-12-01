@@ -128,7 +128,7 @@ class ParentsIncludedModelFormMixin(object):
             if len(instances) != len(self.metas):
                 raise ValueError('Number of instances does not match number of metas.')
             # We traverse in reverse order to keep in sync with get_declared_fields.
-            for instance, meta in reversed(zip(self.instances, self.metas)):
+            for instance, meta in reversed(list(zip(self.instances, self.metas))):
                 object_data.update(forms_models.model_to_dict(instance, meta.fields, meta.exclude))
 
         initial = kwargs.pop('initial', None)
