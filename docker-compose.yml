@@ -60,7 +60,7 @@ services:
             - redis
     web:
         build: .
-        command: ["scripts/docker-cleanup; scripts/docker-wait-pgsql; python manage.py runserver 0.0.0.0:8000"]
+        command: ["scripts/docker-cleanup; scripts/docker-wait-pgsql; python manage.py migrate --noinput; python manage.py nw_demo; python manage.py runserver 0.0.0.0:8000"]
         entrypoint: scripts/docker-run
         env_file:
             - path: .env
