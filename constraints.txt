@@ -3,3 +3,8 @@
 # transitively even when requirements pin 4.2. constraints.txt (pip -c) blokira
 # taj upgrade globalno.
 Django>=4.2,<4.3
+
+# celery/kombu 5.6+ require redis-py >= 6.4, but requirements pin redis<5.0;
+# kombu 5.7 refuses to start workers with redis-py 4.x (VersionMismatch).
+celery<5.6
+kombu<5.6

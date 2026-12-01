@@ -38,6 +38,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gawk \
     gettext \
     git \
+    jq \
     libncurses5-dev \
     libssl-dev \
     nginx \
