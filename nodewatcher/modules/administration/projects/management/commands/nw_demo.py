@@ -9,7 +9,7 @@ from nodewatcher.core.allocation.ip import models as ip_models
 from nodewatcher.modules.administration.projects import models as project_models
 
 DEMO_PROJECT = "Otvorena mreža (demo)"
-DEMO_NETWORK = "10.1.0.0"
+DEMO_NETWORK = "10.73.0.0"
 DEMO_PREFIX = 16
 DEMO_NODE_PREFIX = 27
 
