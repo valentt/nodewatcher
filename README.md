@@ -69,18 +69,43 @@ nodewatcher is a comprehensive platform for managing community mesh networks. It
 git clone https://github.com/valentt/nodewatcher.git
 cd nodewatcher
 
-# Start all services
+# Local settings (secret key, demo options)
+cp .env.example .env
+
+# Start all services (migrations and the demo network run automatically)
 docker compose up -d
 
-# Run database migrations
-docker compose exec web python manage.py migrate
-
-# Create admin user (or visit http://localhost:8000/setup/)
-docker compose exec web python manage.py createsuperuser
+# Admin password (if NW_DEMO_ADMIN_PASSWORD was empty, it is printed here)
+docker compose logs web | grep nw_demo
 
 # Access the application
 open http://localhost:8000
 ```
+
+### Demo network (default) or empty start
+
+On first start nodewatcher creates a working demo network, so a fresh install
+is usable without any configuration:
+
+- project **Otvorena mreža (demo)**, set as the default project
+- IPv4 pool **10.73.0.0/16**, each node gets a **/27** (first node: 10.73.0.0/27)
+- superuser **admin** (only if no superuser exists yet); password from
+  `NW_DEMO_ADMIN_PASSWORD` in `.env`, or a random one printed in the `web` log
+
+The demo is created only when the database has no projects, so restarts never
+change or duplicate an existing setup.
+
+| I want | How |
+|--------|-----|
+| Demo network (default) | nothing to do, `NW_DEMO=1` in `.env` |
+| Empty start, configure everything myself | set `NW_DEMO=0` in `.env` **before** the first `docker compose up` |
+| Wipe an existing install to empty | `docker compose exec web python manage.py nw_reset --yes` |
+| Wipe and get the demo network back | `docker compose exec web python manage.py nw_reset --yes --demo` |
+| Create the demo by hand (e.g. after `NW_DEMO=0`) | `docker compose exec web python manage.py nw_demo --force` |
+
+`nw_reset` deletes all nodes, projects and IP pools; users are kept. Without
+`--yes` it refuses and deletes nothing. With `NW_DEMO=0` and an empty database
+you still need an admin: `docker compose exec web python manage.py createsuperuser`.
 
 ### Docker Services
 
