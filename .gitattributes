@@ -1,3 +1,5 @@
 # Force shell scripts to use LF line endings
 scripts/* text eol=lf
 *.sh text eol=lf
+# Datoteke koje se čitaju unutar Linux kontejnera (xargs, sh) moraju imati LF i na Windows checkoutu
+packages.txt text eol=lf

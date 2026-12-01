@@ -42,3 +42,4 @@ nul
 # interne upute agenta i lokalni alati, ne idu u javni repo
 claude.md
 .claude/
+.env

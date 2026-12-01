@@ -27,8 +27,11 @@ services:
             BUILDER_PUBLIC_KEY: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCmHXPrHepYvXms/nv5mNPp+rDE+IsVnOMvavZB9QP36SgkFTJChPU3HQcFUx/UysWdjHECWovqWmaPN4l/ydl4Ag+tQqhFCkMJSTQYSsmFJRzJEeEVRPyxP7v1c6E6xEPbvufa768eNkrEnAn4eFVcqWzrOWFyof+FcPrH573c0Yza7D7sNEueqWWX/uLxd72Mi9pIK6KsVVY96t7QHUNS6LCC4YILYnNUIKZ+KdAQux/SNFOSq1VYG1i6HN6wztS2tYHrmRIQRq0VpQq/zuvCm0c0g/CKeWXeMLQVcjdktSU+3LJPUTVSjQDf8gdOtiecbKLI1T2+KR7G5rf2wAbD builder@nodewatcher
     generator:
         build: .
-        command: "scripts/docker-cleanup; scripts/docker-wait-pgsql; celery -A nodewatcher worker -l info -Q generator"
+        command: ["scripts/docker-cleanup; scripts/docker-wait-pgsql; celery -A nodewatcher worker -l info -Q generator"]
         entrypoint: scripts/docker-run
+        env_file:
+            - path: .env
+              required: false
         environment:
             # Allow celery to run under the root user in order for it to have access
             C_FORCE_ROOT: "true"
@@ -41,8 +44,11 @@ services:
             - builderath79
     monitorq:
         build: .
-        command: "scripts/docker-cleanup; scripts/docker-wait-pgsql; celery -A nodewatcher worker -l info -Q monitor -B"
+        command: ["scripts/docker-cleanup; scripts/docker-wait-pgsql; celery -A nodewatcher worker -l info -Q monitor -B"]
         entrypoint: scripts/docker-run
+        env_file:
+            - path: .env
+              required: false
         environment:
             # Allow celery to run under the root user in order for it to have access
             C_FORCE_ROOT: "true"
@@ -54,8 +60,11 @@ services:
             - redis
     web:
         build: .
-        command: "scripts/docker-cleanup; scripts/docker-wait-pgsql; python manage.py runserver 0.0.0.0:8000"
+        command: ["scripts/docker-cleanup; scripts/docker-wait-pgsql; python manage.py runserver 0.0.0.0:8000"]
         entrypoint: scripts/docker-run
+        env_file:
+            - path: .env
+              required: false
         environment:
             PYTHONUNBUFFERED: 1
         volumes:
