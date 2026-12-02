@@ -20,3 +20,13 @@ class FooterBrandingTest(TestCase):
         self.assertNotIn('wlan-si.net', source)
         for template_dir in ('nodewatcher/extra/wlansi/templates/footer.html',):
             self.assertNotIn('wlan-si.net', open(template_dir, encoding='utf-8').read())
+
+
+class AccountsMenuButtonTest(TestCase):
+    """Valent 02.12.2026: the account button top right had no text, only the arrow."""
+
+    def test_anonymous_button_has_text(self):
+        page = Client().get('/account/register/complete/').content.decode()
+        button = page[page.index('dropdown-toggle'):]
+        button = button[:button.index('</button>')]
+        self.assertIn('Account', button)

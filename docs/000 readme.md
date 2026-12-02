@@ -414,9 +414,9 @@ The monitoring system processes data through a pipeline of processors:
 
 | Platform | Architecture | Image |
 |----------|--------------|-------|
-| OpenWRT Chaos Calmer | AR71xx | `wlanslovenija/openwrt-builder:v15acdee_cc_ar71xx` |
-| OpenWRT Chaos Calmer | Lantiq | `wlanslovenija/openwrt-builder:v15acdee_cc_lantiq` |
-| LEDE 17.01.1 | AR71xx | `wlanslovenija/lede-builder:v3ee8a65_17_01_1_ar71xx` |
+| OpenWRT Chaos Calmer | AR71xx | `otvorenamreza/openwrt-builder:v15acdee_cc_ar71xx` |
+| OpenWRT Chaos Calmer | Lantiq | `otvorenamreza/openwrt-builder:v15acdee_cc_lantiq` |
+| LEDE 17.01.1 | AR71xx | `otvorenamreza/lede-builder:v3ee8a65_17_01_1_ar71xx` |
 
 ### Custom Builder Keys
 

@@ -532,14 +532,14 @@ AVAILABLE:
 ✓ tozd/influxdb:1.8
 ✓ tozd/redis:6, 7, 8
 ✓ tozd/runit:ubuntu-xenial (but EOL)
-✓ wlanslovenija/openwrt-builder:v15acdee_cc_ar71xx (from 2016)
-✓ wlanslovenija/openwrt-builder:v15acdee_cc_lantiq (from 2016)
+✓ otvorenamreza/openwrt-builder:v15acdee_cc_ar71xx (from 2016)
+✓ otvorenamreza/openwrt-builder:v15acdee_cc_lantiq (from 2016)
 
 NOT AVAILABLE:
 ✗ tozd/influxdb:latest
 ✗ tozd/redis:latest
-✗ wlanslovenija/openwrt-builder:18.06.0_ar71xx_generic
-✗ wlanslovenija/lede-builder:v3ee8a65_17_01_1_ar71xx
+✗ otvorenamreza/openwrt-builder:18.06.0_ar71xx_generic
+✗ otvorenamreza/lede-builder:v3ee8a65_17_01_1_ar71xx
 ```
 
 ### 8.3 CI/CD Pipeline
@@ -1092,8 +1092,8 @@ Django Deprecation Changes:
 db: tozd/postgresql:9.5
 influxdb: tozd/influxdb:1.8
 redis: tozd/redis:6
-builderar71xx: wlanslovenija/openwrt-builder:v15acdee_cc_ar71xx
-builderlantiq: wlanslovenija/openwrt-builder:v15acdee_cc_lantiq
+builderar71xx: otvorenamreza/openwrt-builder:v15acdee_cc_ar71xx
+builderlantiq: otvorenamreza/openwrt-builder:v15acdee_cc_lantiq
 ```
 
 ### Appendix D: Key Files to Modify

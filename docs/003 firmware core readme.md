@@ -33,14 +33,14 @@ This build system provides:
 
 | Image | Description |
 |-------|-------------|
-| [wlanslovenija/firmware-base](https://hub.docker.com/r/wlanslovenija/firmware-base) | Base image for all builders |
-| [wlanslovenija/openwrt-builder](https://hub.docker.com/r/wlanslovenija/openwrt-builder) | Production OpenWrt builders |
+| [otvorenamreza/firmware-base](https://hub.docker.com/r/otvorenamreza/firmware-base) | Base image for all builders |
+| [otvorenamreza/openwrt-builder](https://hub.docker.com/r/otvorenamreza/openwrt-builder) | Production OpenWrt builders |
 
 Image tags follow the format: `<OpenWrt_Release>_<Target>_<SubTarget>`
 
 Examples:
-- `wlanslovenija/openwrt-builder:18.06.0_ar71xx_generic`
-- `wlanslovenija/openwrt-builder:19.07.0_ath79_generic`
+- `otvorenamreza/openwrt-builder:18.06.0_ar71xx_generic`
+- `otvorenamreza/openwrt-builder:19.07.0_ath79_generic`
 
 ## Architecture
 
@@ -50,7 +50,7 @@ Examples:
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
 │  ┌─────────────────────────────────────────────────────────────────────┐   │
-│  │                    wlanslovenija/firmware-base                       │   │
+│  │                    otvorenamreza/firmware-base                       │   │
 │  │              (Ubuntu Bionic + Build Dependencies)                    │   │
 │  └──────────────────────────────┬──────────────────────────────────────┘   │
 │                                 │                                           │
@@ -70,7 +70,7 @@ Examples:
 │            └────────────────────┬────────────────────┘                     │
 │                                 │                                           │
 │                    ┌────────────▼────────────────────┐                     │
-│                    │    wlanslovenija/openwrt-builder │                     │
+│                    │    otvorenamreza/openwrt-builder │                     │
 │                    │    (Final Builder - Published)   │                     │
 │                    │    SSH:22 | HTTP:80              │                     │
 │                    └─────────────────────────────────┘                     │
@@ -108,7 +108,7 @@ Examples:
 docker run --detach=true \
   --name builder-openwrt \
   --env "BUILDER_PUBLIC_KEY=ssh-rsa AAAA...your-key... builder@host" \
-  wlanslovenija/openwrt-builder:18.06.0_ar71xx_generic
+  otvorenamreza/openwrt-builder:18.06.0_ar71xx_generic
 ```
 
 ### Connect to the Builder
@@ -273,7 +273,7 @@ Package source code: https://github.com/wlanslovenija/firmware-packages-opkg
 docker run --detach=true \
   --name my-builder \
   --env "BUILDER_PUBLIC_KEY=ssh-rsa AAAA..." \
-  wlanslovenija/openwrt-builder:18.06.0_ar71xx_generic
+  otvorenamreza/openwrt-builder:18.06.0_ar71xx_generic
 
 # 2. Enter the container
 docker exec -it my-builder bash
@@ -546,7 +546,7 @@ cd firmware-core
 sudo ./openwrt/scripts/build 18.06.0 ar71xx generic
 
 # The resulting image will be tagged as:
-# wlanslovenija/openwrt-builder:18.06.0_ar71xx_generic
+# otvorenamreza/openwrt-builder:18.06.0_ar71xx_generic
 ```
 
 ### Testing a Builder
@@ -556,7 +556,7 @@ sudo ./openwrt/scripts/build 18.06.0 ar71xx generic
 docker run --detach=true \
   --name test-builder \
   --env "BUILDER_PUBLIC_KEY=$(cat ~/.ssh/id_rsa.pub)" \
-  wlanslovenija/openwrt-builder:18.06.0_ar71xx_generic
+  otvorenamreza/openwrt-builder:18.06.0_ar71xx_generic
 
 # Test SSH access
 ssh builder@$(docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}' test-builder)
@@ -593,7 +593,7 @@ curl http://$(docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}
 - **GitHub**: https://github.com/wlanslovenija/firmware-core
 - **Package Repository**: https://github.com/wlanslovenija/firmware-packages-opkg
 - **Nodewatcher**: https://github.com/valentt/nodewatcher
-- **Docker Hub**: https://hub.docker.com/u/wlanslovenija
+- **Docker Hub**: https://hub.docker.com/u/otvorenamreza
 - **Issue Tracker**: https://github.com/valentt/nodewatcher/issues
 - **Otvorena mreža**: https://otvorenamreza.eu/
 - **OpenWrt Wiki**: https://openwrt.org/docs/guide-developer/start

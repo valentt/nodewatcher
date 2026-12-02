@@ -10,7 +10,8 @@
     {% include "base/dropdown_menu.html" %}
     {% endwith %}
 {% else %}
-    {% with menu=accounts_menu icon="user" title="" %}
+    {% trans "Account" as account_title %}
+    {% with menu=accounts_menu icon="user" title=account_title %}
     {% include "base/dropdown_menu.html" %}
     {% endwith %}
 {% endif %}
