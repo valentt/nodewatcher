@@ -37,7 +37,8 @@ urlpatterns = [
         name='registration_activation_complete',
     ),
     re_path(
-        r'^activate/(?P<activation_key>\w+)/$',
+        # django-registration 3.x key is signed: "<payload>:<timestamp>:<signature>" (also "-").
+        r'^activate/(?P<activation_key>[-:\w]+)/$',
         decorators.anonymous_required(function=views.ActivationView.as_view()),
         name='registration_activate',
     ),

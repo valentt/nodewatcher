@@ -176,12 +176,19 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '1p)^zvjul0^c)v5*l!8^48g=ili!cn
 if not os.environ.get('DJANGO_SECRET_KEY') and not DEBUG:
     raise ValueError("DJANGO_SECRET_KEY environment variable must be set in production")
 
-EMAIL_HOST = 'localhost'
+# E-mail (account activation, password reset). Default prints mails to the web log (console);
+# set DJANGO_EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend and EMAIL_* for real delivery.
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'localhost')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '25'))
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')  # tajna samo iz okoline
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'False').lower() in ('true', '1', 'yes')
+EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL', 'False').lower() in ('true', '1', 'yes')
 EMAIL_SUBJECT_PREFIX = '[nodewatcher] '
-DEFAULT_FROM_EMAIL = 'webmaster@example.net'
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'webmaster@example.net')
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_BACKEND = os.environ.get('DJANGO_EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
 
 TEMPLATES = [
     {

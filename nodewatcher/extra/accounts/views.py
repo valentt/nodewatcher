@@ -24,13 +24,28 @@ class RegistrationView(registration_views.RegistrationView):
 
         return utils.initial_accepts_request(self.request, forms.AccountRegistrationForm)
 
-    def get_success_url(self, user):
-        return ('AccountsComponent:registration_complete', (), {})
+    # Our templates (django-registration 3.x looks for django_registration/*.txt by default).
+    email_subject_template = 'registration/activation_email_subject.txt'
+    email_body_template = 'registration/activation_email.txt'
+
+    def get_email_context(self, activation_key):
+        context = super(RegistrationView, self).get_email_context(activation_key)
+        site = context['site']
+        context.update({
+            'site_name': site.name,
+            'domain': self.request.get_host(),
+            'protocol': context['scheme'],
+            'email': self.request.POST.get('email', ''),
+        })
+        return context
+
+    def get_success_url(self, user=None):
+        return urlresolvers.reverse('AccountsComponent:registration_complete')
 
 
 class ActivationView(registration_views.ActivationView):
-    def get_success_url(self, user):
-        return ('AccountsComponent:registration_activation_complete', (), {})
+    def get_success_url(self, user=None):
+        return urlresolvers.reverse('AccountsComponent:registration_activation_complete')
 
 
 def user(request, username):
