@@ -10,7 +10,7 @@ Inside a virtualenv_, using pip_ simply by doing::
 
 Or install from source_ directly.
 
-.. _source: https://github.com/wlanslovenija/django-datastream
+.. _source: https://github.com/valentt/django-datastream
 
 If installing from source, you can at this point try out :ref:`demo <demo>`, or proceed with integration with your Django project.
 

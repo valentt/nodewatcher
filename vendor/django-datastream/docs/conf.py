@@ -47,7 +47,7 @@ master_doc = 'index'
 
 # General information about the project.
 project = u'django-datastream'
-copyright = u'2012, wlan slovenija'
+copyright = u'2012-2026, Otvorena mreža'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the

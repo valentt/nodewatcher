@@ -24,7 +24,7 @@ shareable, and reproducible containers.
 Nodewatcher uses builders to generate images automatically.
 You have to register builders you want to use through nodewatcher's admin interface.
 
-.. _Builders: https://github.com/wlanslovenija/firmware-core
+.. _Builders: https://github.com/valentt/firmware-core
 
 .. _cgm-build-version:
 
@@ -122,4 +122,4 @@ OpenWrt profiles may be listed by running ``make info`` on the `generated image 
 Because LEDE platform is very similar to OpenWrt, if OpenWrt profile, for a device you are interested in, already exists,
 you can often base the LEDE device profile on OpenWrt's device profile for that particular device.
 
-.. _generated image builder: https://github.com/wlanslovenija/firmware-core#building-images
+.. _generated image builder: https://github.com/valentt/firmware-core#building-images

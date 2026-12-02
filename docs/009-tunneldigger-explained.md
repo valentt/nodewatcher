@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-Tunneldigger is an L2 (Layer 2) tunneling solution developed by wlan slovenija for community mesh networks. While it served its purpose well for over a decade, it's being superseded by WireGuard for modern deployments. This document explains what Tunneldigger is, why it was created, and why WireGuard is the better choice today.
+Tunneldigger is an L2 (Layer 2) tunneling solution for community mesh networks. While it served its purpose well for over a decade, it's being superseded by WireGuard for modern deployments. This document explains what Tunneldigger is, why it was created, and why WireGuard is the better choice today.
 
 ---
 
@@ -78,7 +78,7 @@ Community mesh networks needed to connect nodes that couldn't reach each other v
 
 ### The Solution: Tunneldigger
 
-wlan slovenija created Tunneldigger to provide:
+Tunneldigger was built to provide:
 
 1. **Broker Architecture** - One server handles hundreds of clients
 2. **NAT Traversal** - UDP-based, works behind any home router
@@ -368,7 +368,7 @@ Babel/Apex (L3 routing) + WireGuard (L3 tunnel):
 ### Tunneldigger Was...
 
 - **Pragmatic** - Solved a real problem with available tools
-- **Community-built** - By wlan slovenija, for mesh networks
+- **Community-built** - Built for community mesh networks
 - **Good enough** - Worked reliably for 10+ years
 
 ### But Today...
@@ -407,10 +407,10 @@ Babel/Apex (L3 routing) + WireGuard (L3 tunnel):
 
 ## References
 
-- [Tunneldigger GitHub](https://github.com/wlanslovenija/tunneldigger)
+- [Tunneldigger GitHub](https://github.com/valentt/tunneldigger)
 - [WireGuard Official](https://www.wireguard.com/)
 - [L2TP RFC 2661](https://tools.ietf.org/html/rfc2661)
-- wlan slovenija mesh network documentation
+- Otvorena mreža network documentation: https://otvorenamreza.eu/
 - Apex Core documentation (see apex-core/docs/)
 
 ---

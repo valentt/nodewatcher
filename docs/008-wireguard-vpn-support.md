@@ -494,7 +494,7 @@ If encryption is truly a bottleneck on very old hardware:
 
 ### What Tunneldigger Is
 
-Tunneldigger is a **management layer on top of L2TP**, developed by wlan slovenija (~2012):
+Tunneldigger is a **management layer on top of L2TP**, originally from 2012:
 
 ```
 Tunneldigger = L2TP + Broker architecture + NAT traversal + Auto-reconnect

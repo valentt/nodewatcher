@@ -2,7 +2,7 @@
 
 **Firmware Builders for Nodewatcher** - Docker-based OpenWrt firmware build system for community wireless networks.
 
-Originally developed by wlan slovenija (abandoned in 2018), now maintained by [Otvorena mreža](https://otvorenamreza.eu/), this repository provides pre-built OpenWrt firmware builders as Docker images, enabling rapid custom firmware generation for mesh network nodes monitored by [nodewatcher](https://github.com/wlanslovenija/nodewatcher).
+Maintained by [Otvorena mreža](https://otvorenamreza.eu/), this repository provides pre-built OpenWrt firmware builders as Docker images, enabling rapid custom firmware generation for mesh network nodes monitored by [nodewatcher](https://github.com/valentt/nodewatcher).
 
 ## Table of Contents
 
@@ -256,7 +256,7 @@ olsrd-mod-jsoninfo
 identity-pubkey
 ```
 
-Package source code: https://github.com/wlanslovenija/firmware-packages-opkg
+Package source code: https://github.com/valentt/firmware-packages-opkg
 
 ## Building Firmware Images
 
@@ -336,7 +336,7 @@ make image PROFILE="TLWR841" PACKAGES="nodewatcher-agent \
 
 ```bash
 # Clone the repository
-git clone https://github.com/wlanslovenija/firmware-core.git
+git clone https://github.com/valentt/firmware-core.git
 cd firmware-core
 
 # Add packages to openwrt/packages file (if needed)
@@ -539,7 +539,7 @@ Firmware built through nodewatcher automatically includes:
 
 ```bash
 # Clone repository
-git clone https://github.com/wlanslovenija/firmware-core.git
+git clone https://github.com/valentt/firmware-core.git
 cd firmware-core
 
 # Build for specific target
@@ -590,8 +590,8 @@ curl http://$(docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}
 
 ## Resources
 
-- **GitHub**: https://github.com/wlanslovenija/firmware-core
-- **Package Repository**: https://github.com/wlanslovenija/firmware-packages-opkg
+- **GitHub**: https://github.com/valentt/firmware-core
+- **Package Repository**: https://github.com/valentt/firmware-packages-opkg
 - **Nodewatcher**: https://github.com/valentt/nodewatcher
 - **Docker Hub**: https://hub.docker.com/u/otvorenamreza
 - **Issue Tracker**: https://github.com/valentt/nodewatcher/issues

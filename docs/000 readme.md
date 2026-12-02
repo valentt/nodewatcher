@@ -1,6 +1,6 @@
 # Nodewatcher
 
-**Nodewatcher** is an open-source network planning, deployment, monitoring, and maintenance platform designed for community wireless networks. A project of [Otvorena mreža](https://otvorenamreza.eu/) (originally started by wlan slovenija (2009-2018), abandoned in 2018, since 2025 developed by Otvorena mreža), it provides comprehensive tools for managing mesh networks at scale.
+**Nodewatcher** is an open-source network planning, deployment, monitoring, and maintenance platform designed for community wireless networks. A project of [Otvorena mreža](https://otvorenamreza.eu/), it provides comprehensive tools for managing mesh networks at scale.
 
 > **Note**: This is the `development` branch containing version 3.0 (beta). For the stable 2.0 version, switch to the `master` branch.
 
@@ -352,7 +352,7 @@ Nodewatcher uses a modular architecture with 57+ Django apps organized into cate
 | Module | Description |
 |--------|-------------|
 | `accounts` | User account management |
-| `wlansi` | Otvorena mreža network defaults (module name kept from wlan slovenija) |
+| `wlansi` | Otvorena mreža network defaults |
 | `irnas` | IRNAS project specifics (Koruza) |
 
 ## Monitoring System
@@ -490,7 +490,7 @@ nodewatcher/
 ## Documentation
 
 - **Source and documentation**: https://github.com/valentt/nodewatcher
-- **Paper**: https://github.com/wlanslovenija/nodewatcher-paper
+- **Paper**: https://github.com/valentt/nodewatcher-paper
 
 ### Local Documentation
 

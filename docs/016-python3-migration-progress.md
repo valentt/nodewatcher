@@ -106,4 +106,4 @@ Jedini preostali korak je pokretanje Docker Desktop-a za demonstraciju dashboard
 1. Pokrenuti Docker Desktop
 2. `docker compose up -d`
 3. Otvoriti http://localhost:8000
-4. Pull Request prema starom wlanslovenija/nodewatcher nije potreban: projekt je od 2025. projekt Otvorene mreže (valentt/nodewatcher)
+4. Pull Request prema starom upstream repou nije potreban: projekt je od 2025. projekt Otvorene mreže (valentt/nodewatcher)

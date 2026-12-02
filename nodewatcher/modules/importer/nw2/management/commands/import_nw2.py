@@ -130,12 +130,12 @@ WIFI_PROTOCOL_MAP = {
 # A list of VPN servers as nodewatcher v2 had them hardcoded
 VPN_SERVERS = {
     "46.54.226.43": {
-        'name': 'a.vpn.wlan-si.net',  # hostnames in old nodewatcher v2 data being imported
+        'name': 'a.vpn.otvorenamreza.eu',
         'ports': (8942, 53, 123),
     },
 
     "92.53.140.74": {
-        'name': 'b.vpn.wlan-si.net',
+        'name': 'b.vpn.otvorenamreza.eu',
         'ports': (8942, 53, 123),
     }
 }

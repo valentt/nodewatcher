@@ -9,7 +9,7 @@ License: AGPLv3
 Description: Datastream API
         ==============
         
-        Datastream API is a project of `Otvorena mreža`_ open wireless network (originally started by wlan slovenija).
+        Datastream API is a project of `Otvorena mreža`_ open wireless network.
         It is a Python API for time-series data which abstracts the database which is used to store the data,
         providing a powerful and unified API.
         It provides an easy way to insert time-series datapoints and automatically downsample them into multiple
@@ -25,7 +25,7 @@ Description: Datastream API
         directly in your Django application, or check its source code to learn more how to integrate
         Datastream API into your application.
         
-        .. _django-datastream: https://github.com/wlanslovenija/django-datastream
+        .. _django-datastream: https://github.com/valentt/django-datastream
         
         For questions and development discussions use `development mailing list`_.
         
