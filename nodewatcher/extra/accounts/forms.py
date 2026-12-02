@@ -230,6 +230,10 @@ class AccountRegistrationForm(FriendlyProfileFieldsMixin, metaforms.FieldsetsFor
             self.fields.pop(name, None)
         self.fields['first_name'].help_text = ''
         self.fields['last_name'].help_text = ''
+        # The registration template renders extra fields as their own widgets; give them the page style.
+        for field in self.fields.values():
+            if getattr(field.widget, 'input_type', None) != 'checkbox':
+                field.widget.attrs.setdefault('class', 'form-input')
 
     def save(self, commit=True):
         user, profile = super(AccountRegistrationForm, self).save(False)

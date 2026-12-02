@@ -757,12 +757,8 @@
                                 <span class="checkbox-label">{{ field.help_text }}</span>
                             </div>
                             {% else %}
-                            <input type="{{ field.field.widget.input_type|default:'text' }}"
-                                   id="{{ field.id_for_label }}"
-                                   name="{{ field.name }}"
-                                   class="form-input{% if field.errors %} error{% endif %}"
-                                   value="{{ field.value|default:'' }}"
-                                   {% if field.field.required %}required{% endif %}>
+                            {# The widget renders itself (e.g. country input with its datalist of suggestions). #}
+                            {{ field }}
                             {% if field.help_text %}
                             <div class="form-help">{{ field.help_text }}</div>
                             {% endif %}

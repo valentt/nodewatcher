@@ -77,6 +77,13 @@ class AccountRegistrationTest(TestCase):
         self.assertIn('<datalist', str(form['country']))
         self.assertIn('Croatia', str(form['country']))
 
+    def test_register_page_shows_country_suggestions(self):
+        """Valent 02.12.2026: typing in Country showed no list; the page itself must carry the datalist."""
+        page = self.client.get('/account/register/').content.decode()
+        self.assertIn('list="id_country_list"', page)
+        self.assertIn('<datalist id="id_country_list">', page)
+        self.assertIn('<option value="Croatia">', page)
+
     def test_profile_keeps_phone_as_written_and_country_by_name(self):
         data = self.post_data()
         data.update({'country': 'hrvatska', 'phone_number': ''})
