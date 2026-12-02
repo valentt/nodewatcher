@@ -38,3 +38,12 @@ class LandingLoginLinkTest(TestCase):
     def test_anonymous_home_has_login(self):
         page = Client().get('/').content.decode()
         self.assertIn('href="/account/login/"', page)
+
+
+class NoLanguageMenuTest(TestCase):
+    """Valent 02.12.2026: only English for now, so no language menu."""
+
+    def test_no_language_menu(self):
+        for path in ('/', '/account/register/'):
+            page = Client().get(path).content.decode()
+            self.assertNotIn('id="langDropdown"', page, path)

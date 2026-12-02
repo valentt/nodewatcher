@@ -275,6 +275,7 @@
             {% else %}
             <a class="nav-btn" href="{% url 'AccountsComponent:auth_login' %}">{% trans "Login" %}</a>
             {% endif %}
+            {% if LANGUAGE_MENU %}{# Valent 02.12.2026: only English for now #}
             <div class="lang-dropdown" id="langDropdown">
                 <button type="button" class="lang-toggle" onclick="toggleLangMenu(event)">
                     <span>{% if LANGUAGE_CODE == 'hr' %}HR{% elif LANGUAGE_CODE == 'de' %}DE{% elif LANGUAGE_CODE == 'sl' %}SI{% else %}EN{% endif %}</span>
@@ -291,6 +292,7 @@
                     </form>
                 </div>
             </div>
+            {% endif %}
         </nav>
     </header>
 

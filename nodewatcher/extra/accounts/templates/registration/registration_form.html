@@ -537,6 +537,7 @@
         <span>{% trans "Back to map" %}</span>
     </a>
 
+    {% if LANGUAGE_MENU %}{# Valent 02.12.2026: only English for now #}
     <div class="lang-dropdown" id="langDropdown">
         <button type="button" class="lang-toggle" onclick="toggleLangMenu(event)">
             <span>{% if LANGUAGE_CODE == 'hr' %}HR{% elif LANGUAGE_CODE == 'de' %}DE{% elif LANGUAGE_CODE == 'sl' %}SI{% else %}EN{% endif %}</span>
@@ -553,6 +554,7 @@
             </form>
         </div>
     </div>
+    {% endif %}
 
     <div class="register-container">
         <div class="register-card glass">
@@ -819,7 +821,7 @@
     // Close dropdown when clicking outside
     document.addEventListener('click', function(e) {
         var dropdown = document.getElementById('langDropdown');
-        if (!dropdown.contains(e.target)) {
+        if (dropdown && !dropdown.contains(e.target)) {
             dropdown.classList.remove('open');
         }
     });
