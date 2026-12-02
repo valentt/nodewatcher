@@ -231,11 +231,11 @@ nodewatcher was originally created by **[wlan slovenija](https://en.wikipedia.or
 | **2015** | International collaboration with FunkFeuer (Austria) and Otvorena mreža (Croatia) |
 | **October 2018** | Last upstream commit - project became dormant |
 
-The original wlan slovenija infrastructure (wlan-si.net, dev.wlan-si.net, docs.nodewatcher.net) is no longer operational.
+The original wlan slovenija infrastructure is no longer operational. Today: website https://otvorenamreza.eu/, node database https://nodes.otvorenamreza.eu/, source https://github.com/valentt/nodewatcher.
 
 ### Revival: Otvorena mreža (2025)
 
-In December 2025, the project was revived by **[Valent Turković](https://github.com/valentt)** from **Otvorena mreža** (Croatia), a partner network since 2015.
+wlan slovenija left the project in October 2018 and did not touch it for seven years. Since December 2025 nodewatcher is a project of **Otvorena mreža**: revived and maintained by **[Valent Turković](https://github.com/valentt)** from **Otvorena mreža** (Croatia), a partner network since 2015.
 
 **v3.1.0 updates:**
 - Migration from Python 2.7 to Python 3.10+

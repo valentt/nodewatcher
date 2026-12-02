@@ -190,7 +190,7 @@ latex_elements = {
 # (source start file, target name, title, author, documentclass [howto/manual]).
 latex_documents = [
     ('index', 'django-datastream.tex', u'django-datastream Documentation',
-     u'wlan slovenija', 'manual'),
+     u'Otvorena mreža', 'manual'),
 ]
 
 # The name of an image file (relative to this directory) to place at the top of
@@ -220,7 +220,7 @@ latex_documents = [
 # (source start file, name, description, authors, manual section).
 man_pages = [
     ('index', 'django-datastream', u'django-datastream Documentation',
-     [u'wlan slovenija'], 1)
+     [u'Otvorena mreža'], 1)
 ]
 
 # If true, show URL addresses after external links.
@@ -234,7 +234,7 @@ man_pages = [
 #  dir menu entry, description, category)
 texinfo_documents = [
     ('index', 'django-datastream', u'django-datastream Documentation',
-     u'wlan slovenija', 'django-datastream', 'One line description of project.',
+     u'Otvorena mreža', 'django-datastream', 'One line description of project.',
      'Miscellaneous'),
 ]
 

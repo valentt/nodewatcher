@@ -32,7 +32,7 @@ def get_version(version=None):
 
 
 __version__ = get_version()
-__author__ = 'Otvorena mreža (originally wlan slovenija)'
+__author__ = 'Otvorena mreža'
 __contact__ = ''
 __homepage__ = 'https://github.com/valentt/nodewatcher'
 __docformat__ = 'restructuredtext'

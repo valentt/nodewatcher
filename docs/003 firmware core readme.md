@@ -2,7 +2,7 @@
 
 **Firmware Builders for Nodewatcher** - Docker-based OpenWrt firmware build system for community wireless networks.
 
-Developed by [wlan slovenija](https://wlan-si.net), this repository provides pre-built OpenWrt firmware builders as Docker images, enabling rapid custom firmware generation for mesh network nodes monitored by [nodewatcher](https://github.com/wlanslovenija/nodewatcher).
+Originally developed by wlan slovenija (abandoned in 2018), now maintained by [Otvorena mreža](https://otvorenamreza.eu/), this repository provides pre-built OpenWrt firmware builders as Docker images, enabling rapid custom firmware generation for mesh network nodes monitored by [nodewatcher](https://github.com/wlanslovenija/nodewatcher).
 
 ## Table of Contents
 
@@ -592,10 +592,10 @@ curl http://$(docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}
 
 - **GitHub**: https://github.com/wlanslovenija/firmware-core
 - **Package Repository**: https://github.com/wlanslovenija/firmware-packages-opkg
-- **Nodewatcher**: https://github.com/wlanslovenija/nodewatcher
+- **Nodewatcher**: https://github.com/valentt/nodewatcher
 - **Docker Hub**: https://hub.docker.com/u/wlanslovenija
-- **Issue Tracker**: https://dev.wlan-si.net/report
-- **Mailing List**: https://wlan-si.net/lists/info/development
+- **Issue Tracker**: https://github.com/valentt/nodewatcher/issues
+- **Otvorena mreža**: https://otvorenamreza.eu/
 - **OpenWrt Wiki**: https://openwrt.org/docs/guide-developer/start
 
 ## License

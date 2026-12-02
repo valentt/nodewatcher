@@ -11,4 +11,4 @@ http://django-datastream.readthedocs.org/
 
 For questions and development discussions use `development mailing list`_.
 
-.. _development mailing list: https://wlan-si.net/lists/info/development
+.. _development mailing list: https://github.com/valentt/nodewatcher/issues

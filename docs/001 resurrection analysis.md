@@ -276,7 +276,7 @@ nodewatcher/
 │
 ├── extra/                     # Network-Specific Extensions
 │   ├── accounts/              # User management
-│   ├── wlansi/                # wlan slovenija defaults
+│   ├── wlansi/                # Otvorena mreža network defaults
 │   ├── irnas/                 # IRNAS hardware (Koruza)
 │   └── normalize/             # Frontend libraries
 │

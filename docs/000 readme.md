@@ -1,6 +1,6 @@
 # Nodewatcher
 
-**Nodewatcher** is an open-source network planning, deployment, monitoring, and maintenance platform designed for community wireless networks. Developed by [wlan slovenija](https://wlan-si.net), it provides comprehensive tools for managing mesh networks at scale.
+**Nodewatcher** is an open-source network planning, deployment, monitoring, and maintenance platform designed for community wireless networks. A project of [Otvorena mreža](https://otvorenamreza.eu/) (originally started by wlan slovenija (2009-2018), abandoned in 2018, since 2025 developed by Otvorena mreža), it provides comprehensive tools for managing mesh networks at scale.
 
 > **Note**: This is the `development` branch containing version 3.0 (beta). For the stable 2.0 version, switch to the `master` branch.
 
@@ -126,7 +126,7 @@ liblzma-dev
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/wlanslovenija/nodewatcher.git
+   git clone https://github.com/valentt/nodewatcher.git
    cd nodewatcher
    git checkout development
    ```
@@ -352,7 +352,7 @@ Nodewatcher uses a modular architecture with 57+ Django apps organized into cate
 | Module | Description |
 |--------|-------------|
 | `accounts` | User account management |
-| `wlansi` | wlan slovenija specific defaults |
+| `wlansi` | Otvorena mreža network defaults (module name kept from wlan slovenija) |
 | `irnas` | IRNAS project specifics (Koruza) |
 
 ## Monitoring System
@@ -489,8 +489,7 @@ nodewatcher/
 
 ## Documentation
 
-- **Online Documentation**: http://docs.nodewatcher.net
-- **Development Wiki**: https://dev.wlan-si.net/wiki/Nodewatcher
+- **Source and documentation**: https://github.com/valentt/nodewatcher
 - **Paper**: https://github.com/wlanslovenija/nodewatcher-paper
 
 ### Local Documentation
@@ -504,10 +503,10 @@ make html
 
 ## Resources
 
-- **GitHub**: https://github.com/wlanslovenija/nodewatcher
-- **Issue Tracker**: https://dev.wlan-si.net/report/14
-- **Mailing List**: https://wlan-si.net/lists/info/nodewatcher
-- **wlan slovenija**: https://wlan-si.net
+- **GitHub**: https://github.com/valentt/nodewatcher
+- **Issue Tracker**: https://github.com/valentt/nodewatcher/issues
+- **Otvorena mreža**: https://otvorenamreza.eu/
+- **Node database**: https://nodes.otvorenamreza.eu/
 
 ## License
 
