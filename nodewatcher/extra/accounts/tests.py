@@ -43,8 +43,8 @@ class AccountRegistrationTest(TestCase):
             'password2': PASSWORD,
             'first_name': 'Novi',
             'last_name': 'Korisnik',
-            'phone_number': '+385912345678',
-            'default_project': self.project.pk,
+            'phone_number': '091 3000 123',
+            'country': 'Croatia',
         })
         return data
 
@@ -65,3 +65,35 @@ class AccountRegistrationTest(TestCase):
         self.assertEqual(response.status_code, 302)
         user.refresh_from_db()
         self.assertTrue(user.is_active)
+
+    def test_registration_asks_only_simple_fields(self):
+        """Valent 02.12.2026: no attribution, language or default project at registration; phone optional."""
+        form = self.client.get('/account/register/').context['form']
+        for name in ('attribution', 'language', 'default_project'):
+            self.assertNotIn(name, form.fields)
+        self.assertFalse(form.fields['phone_number'].required)
+        self.assertTrue(form.fields['first_name'].required)
+        self.assertTrue(form.fields['last_name'].required)
+        self.assertIn('<datalist', str(form['country']))
+        self.assertIn('Croatia', str(form['country']))
+
+    def test_profile_keeps_phone_as_written_and_country_by_name(self):
+        data = self.post_data()
+        data.update({'country': 'hrvatska', 'phone_number': ''})
+        response = self.client.post('/account/register/', data)
+        self.assertEqual(response.status_code, 302)
+        profile = get_user_model().objects.get(username='novikorisnik').profile
+        self.assertEqual(profile.country.code, 'HR')
+        self.assertEqual(profile.attribution, 'name')
+        self.assertEqual(profile.default_project, self.project)
+
+        self.client.post('/account/register/', dict(data, username='drugi', email='drugi@example.org', phone_number='091 3000 123', country='Croatia'))
+        profile = get_user_model().objects.get(username='drugi').profile
+        self.assertEqual(profile.phone_number, '091 3000 123')
+        self.assertEqual(profile.country.code, 'HR')
+
+    def test_unknown_country_is_rejected_with_hint(self):
+        data = dict(self.post_data(), country='Atlantida')
+        response = self.client.post('/account/register/', data)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('country', response.context['form'].errors)

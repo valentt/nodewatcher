@@ -6,7 +6,7 @@ from django.contrib.auth import models as auth_models
 from django.template import loader
 from django.utils.translation import gettext_lazy as _
 
-from phonenumber_field import modelfields as phonenumber_fields
+
 from django_countries import fields as country_fields
 
 from nodewatcher.modules.administration.projects import models as projects_models
@@ -30,19 +30,24 @@ class UserProfileAndSettings(django_models.Model):
 
     # Fields can be null in the model (so that we can automatically create the profile
     # object as needed), but they are still required when edited through forms.
-    phone_number = phonenumber_fields.PhoneNumberField(_('phone number'), help_text=_('Please enter your phone number in international format (e.g. +38651654321) for use in emergency. It will be visible only to network administrators.'), null=True)
-    country = country_fields.CountryField(blank=True, help_text=_('Where are you from? It will be public.'))
-    language = account_fields.LanguageField(help_text=_('Choose the language you wish this site to be in.'))
-    default_project = django_models.ForeignKey(projects_models.Project, on_delete=django_models.SET_NULL, default=projects_models.project_default, null=True, verbose_name=_('default project'))
-    attribution = django_models.CharField(_('attribution'), max_length=8, choices=ATTRIBUTION_CHOICES, default=ATTRIBUTION_CHOICES[0][0], help_text=_('What to use when we want to give you public attribution for your participation and contribution?'))
+    # Free text on purpose: people write their number the way they give it out (e.g. "091 300 0000").
+    phone_number = django_models.CharField(_('Mobile phone'), max_length=128, blank=True, null=True, help_text=_('Optional. Write it the way you usually give it out, e.g. 091 300 0000. Visible only to network administrators.'))
+    country = country_fields.CountryField(_('Country'), blank=True, help_text=_('Start typing and pick your country from the list. It will be public.'))
+    # The site is English only for now; the field stays for a future translation.
+    language = account_fields.LanguageField(editable=False)
+    # Data model calls it "project"; for people it is the country network (the project is always Otvorena mreža).
+    default_project = django_models.ForeignKey(projects_models.Project, on_delete=django_models.SET_NULL, default=projects_models.project_default, null=True, verbose_name=_('Default country'), help_text=_('Country network shown first, e.g. Croatia.'))
+    attribution = django_models.CharField(_('Show my name publicly'), max_length=8, choices=ATTRIBUTION_CHOICES, default=ATTRIBUTION_CHOICES[0][0], help_text=_('How your name appears next to nodes and contributions you add.'))
 
-    # AccountRegistrationForm and AccountChangeForm uses this.
-    fieldsets = (
+    # Account settings form uses this. Registration asks only for personal info (see AccountRegistrationForm).
+    registration_fieldsets = (
         (_('Additional personal info'), {
             'fields': ('phone_number', 'country'),
         }),
+    )
+    fieldsets = registration_fieldsets + (
         (_('Settings'), {
-            'fields': ('language', 'default_project'),
+            'fields': ('default_project',),
         }),
         (_('Privacy'), {
             'fields': ('attribution',),

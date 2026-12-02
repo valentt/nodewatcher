@@ -8,7 +8,8 @@ from django.db import transaction
 from nodewatcher.core.allocation.ip import models as ip_models
 from nodewatcher.modules.administration.projects import models as project_models
 
-DEMO_PROJECT = "Otvorena mreža (demo)"
+# Project = country network; the project itself is always Otvorena mreža (Valent 02.12.2026).
+DEMO_PROJECT = "Croatia"
 DEMO_NETWORK = "10.73.0.0"
 DEMO_PREFIX = 16
 DEMO_NODE_PREFIX = 27

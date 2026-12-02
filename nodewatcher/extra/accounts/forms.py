@@ -1,4 +1,9 @@
 from django.conf import settings
+import html
+
+from django import forms as django_forms
+from django.utils import safestring
+from django_countries import countries
 from django.forms import forms, models as forms_models
 from django.contrib.admin import utils as admin_utils
 from django.contrib import auth
@@ -158,15 +163,73 @@ class UserProfileAndSettingsChangeForm(forms_models.ModelForm):
         fields = forms_models.ALL_FIELDS
 
 
-class AccountRegistrationForm(metaforms.FieldsetsFormMixin, metaforms.ParentsIncludedModelFormMixin, UserCreationForm, UserProfileAndSettingsChangeForm, metaclass=metaforms.ParentsIncludedModelFormMetaclass):
+class CountryDatalistInput(django_forms.TextInput):
+    """
+    Text input with a <datalist> of all countries: the browser suggests countries as the user types.
+    """
+
+    def render(self, name, value, attrs=None, renderer=None):
+        list_id = 'id_%s_list' % name
+        attrs = dict(attrs or {}, list=list_id, autocomplete='off')
+        if value in countries:
+            value = countries.name(value)
+        options = ''.join('<option value="%s"></option>' % html.escape(str(country_name)) for _code, country_name in countries)
+        return safestring.mark_safe('%s<datalist id="%s">%s</datalist>' % (super(CountryDatalistInput, self).render(name, value, attrs, renderer), list_id, options))
+
+
+class CountryNameField(django_forms.CharField):
+    """
+    Accepts a country by English name (any case), common local name or ISO code; stores the ISO code.
+    """
+
+    widget = CountryDatalistInput
+    ALIASES = {'hrvatska': 'HR', 'slovenija': 'SI', 'deutschland': 'DE', 'österreich': 'AT', 'srbija': 'RS', 'bosna i hercegovina': 'BA', 'crna gora': 'ME', 'magyarország': 'HU', 'italia': 'IT'}
+
+    def to_python(self, value):
+        value = (super(CountryNameField, self).to_python(value) or '').strip()
+        if not value:
+            return ''
+        lowered = value.lower()
+        if lowered in self.ALIASES:
+            return self.ALIASES[lowered]
+        for code, country_name in countries:
+            if lowered in (code.lower(), str(country_name).lower()):
+                return code
+        raise django_forms.ValidationError(_('Please pick your country from the list.'))
+
+
+class FriendlyProfileFieldsMixin(object):
+    """
+    Country with suggestions while typing, mobile phone as free optional text.
+    """
+
+    def __init__(self, *args, **kwargs):
+        super(FriendlyProfileFieldsMixin, self).__init__(*args, **kwargs)
+        if 'country' in self.fields:
+            model_field = models.UserProfileAndSettings._meta.get_field('country')
+            self.fields['country'] = CountryNameField(label=model_field.verbose_name, help_text=model_field.help_text, required=False)
+        if 'phone_number' in self.fields:
+            self.fields['phone_number'].required = False
+
+
+class AccountRegistrationForm(FriendlyProfileFieldsMixin, metaforms.FieldsetsFormMixin, metaforms.ParentsIncludedModelFormMixin, UserCreationForm, UserProfileAndSettingsChangeForm, metaclass=metaforms.ParentsIncludedModelFormMetaclass):
     """
     This class defines combined form for `django.contrib.auth.models.User` and `nodewatcher.extra.accounts.models.UserProfileAndSettings` objects.
-    It is used for user registration.
+    It is used for user registration: name, e-mail, password, optional mobile phone and country. Default country
+    and public name settings get their defaults and can be changed later in account settings.
     """
 
     error_css_class = 'error'
     required_css_class = 'required'
-    fieldsets = UserCreationForm.fieldsets + list(UserProfileAndSettingsChangeForm.Meta.model.fieldsets)
+    fieldsets = UserCreationForm.fieldsets + list(UserProfileAndSettingsChangeForm.Meta.model.registration_fieldsets)
+
+    def __init__(self, *args, **kwargs):
+        super(AccountRegistrationForm, self).__init__(*args, **kwargs)
+        # Not asked at registration; model defaults apply (default country network, show full name).
+        for name in ('default_project', 'attribution', 'language'):
+            self.fields.pop(name, None)
+        self.fields['first_name'].help_text = ''
+        self.fields['last_name'].help_text = ''
 
     def save(self, commit=True):
         user, profile = super(AccountRegistrationForm, self).save(False)
@@ -238,7 +301,7 @@ class PasswordChangeForm(auth_forms.PasswordChangeForm):
 PasswordChangeForm.base_fields = auth_forms.PasswordChangeForm.base_fields
 
 
-class AccountChangeForm(metaforms.FieldsetsFormMixin, metaforms.ParentsIncludedModelFormMixin, UserChangeForm, UserProfileAndSettingsChangeForm, metaclass=metaforms.ParentsIncludedModelFormMetaclass):
+class AccountChangeForm(FriendlyProfileFieldsMixin, metaforms.FieldsetsFormMixin, metaforms.ParentsIncludedModelFormMixin, UserChangeForm, UserProfileAndSettingsChangeForm, metaclass=metaforms.ParentsIncludedModelFormMetaclass):
     """
     This class defines combined change form for `django.contrib.auth.models.User` and `nodewatcher.extra.accounts.models.UserProfileAndSettings` objects.
     """

@@ -80,11 +80,8 @@ USE_TZ = True
 # http://www.i18nguy.com/unicode/language-identifiers.html
 LANGUAGE_CODE = 'en'
 
-LANGUAGES = (
+LANGUAGES = (  # English only for now (Valent 02.12.2026); add languages when translations exist
     ('en', _('English')),
-    ('hr', _('Croatian')),
-    ('de', _('German')),
-    ('sl', _('Slovenian')),
 )
 
 LOCALE_PATHS = (
