@@ -269,6 +269,12 @@
             <a class="nav-btn" href="{% url 'MapComponent:map' %}">{% trans "Detailed Map" %}</a>
             <a class="nav-btn" href="{% url 'ListComponent:list' %}">{% trans "Nodes" %}</a>
             <a class="nav-btn" href="/api/v3/">API</a>
+            {% if user.is_authenticated %}
+            <a class="nav-btn" href="{% url 'AccountsComponent:user_account' %}">{{ user.username }}</a>
+            <a class="nav-btn" href="{% url 'AccountsComponent:auth_logout' %}">{% trans "Logout" %}</a>
+            {% else %}
+            <a class="nav-btn" href="{% url 'AccountsComponent:auth_login' %}">{% trans "Login" %}</a>
+            {% endif %}
             <div class="lang-dropdown" id="langDropdown">
                 <button type="button" class="lang-toggle" onclick="toggleLangMenu(event)">
                     <span>{% if LANGUAGE_CODE == 'hr' %}HR{% elif LANGUAGE_CODE == 'de' %}DE{% elif LANGUAGE_CODE == 'sl' %}SI{% else %}EN{% endif %}</span>

@@ -30,3 +30,11 @@ class AccountsMenuButtonTest(TestCase):
         button = page[page.index('dropdown-toggle'):]
         button = button[:button.index('</button>')]
         self.assertIn('Account', button)
+
+
+class LandingLoginLinkTest(TestCase):
+    """Valent 02.12.2026: the home page had only Register, no Login."""
+
+    def test_anonymous_home_has_login(self):
+        page = Client().get('/').content.decode()
+        self.assertIn('href="/account/login/"', page)
