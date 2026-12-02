@@ -104,3 +104,31 @@ class AccountRegistrationTest(TestCase):
         response = self.client.post('/account/register/', data)
         self.assertEqual(response.status_code, 200)
         self.assertIn('country', response.context['form'].errors)
+
+
+class ModernLoginLogoutTest(TestCase):
+    """Valent 02.12.2026: logout goes to the home page; the old-style login page is gone."""
+
+    def setUp(self):
+        self.user = get_user_model().objects.create_user('prijava', 'prijava@example.org', PASSWORD)
+        self.client = Client()
+
+    def test_login_page_is_modern_and_logs_in(self):
+        page = self.client.get('/account/login/').content.decode()
+        self.assertIn('register-card', page)
+        self.assertNotIn('navbar-static-top', page)
+        self.assertIn('href="/account/register/"', page)
+        response = self.client.post('/account/login/', {'username': 'prijava', 'password': PASSWORD})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response['Location'], '/')
+
+    def test_wrong_password_shows_error_on_same_page(self):
+        response = self.client.post('/account/login/', {'username': 'prijava', 'password': 'krivo'})
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('non-field-errors', response.content.decode())
+
+    def test_logout_goes_home(self):
+        self.client.login(username='prijava', password=PASSWORD)
+        response = self.client.get('/account/logout/')
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response['Location'], '/')

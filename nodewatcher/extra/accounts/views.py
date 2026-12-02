@@ -108,7 +108,7 @@ def account(request):
 
 def logout_redirect(request, next_page=None, redirect_field_name=auth.REDIRECT_FIELD_NAME):
     """
-    Logs out the user and redirects them to the log-in page or elsewhere, as specified.
+    Logs out the user and redirects them to the home page or elsewhere, as specified (Valent 02.12.2026).
 
     Logs out the user directly and redirects to the appropriate page.
     """
@@ -116,7 +116,7 @@ def logout_redirect(request, next_page=None, redirect_field_name=auth.REDIRECT_F
     auth.logout(request)
 
     if next_page is None:
-        next_page = request.POST.get(redirect_field_name) or request.GET.get(redirect_field_name) or settings.LOGIN_URL
+        next_page = request.POST.get(redirect_field_name) or request.GET.get(redirect_field_name) or '/'
 
     return shortcuts.redirect(next_page)
 
