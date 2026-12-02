@@ -385,11 +385,11 @@ The template-based configuration generation is well-designed and handles 100+ ro
 **1. Eliminate Custom Forks (Priority: CRITICAL)**
 | Current Fork | Replacement |
 |--------------|-------------|
-| valentt/django-tastypie | Remove, keep only DRF |
-| valentt/django-datastream | Direct InfluxDB client or TimescaleDB |
-| valentt/django-rest-framework-gis | Upstream djangorestframework-gis |
-| valentt/drf-ujson-renderer | orjson |
-| valentt/pyScss | dart-sass or Tailwind |
+| old fork django-tastypie | Remove, keep only DRF |
+| old fork django-datastream | Direct InfluxDB client or TimescaleDB |
+| old fork django-rest-framework-gis | Upstream djangorestframework-gis |
+| old fork drf-ujson-renderer | orjson |
+| old fork pyScss | dart-sass or Tailwind |
 | zestedesavoir/django-cors-middleware | django-cors-headers |
 | herzbube/python-aprmd5 | Standard hashlib |
 
@@ -467,11 +467,11 @@ These forked repositories require special attention:
 
 | Fork | Original | Last Update | Status | Action Required |
 |------|----------|-------------|--------|-----------------|
-| `valentt/django-tastypie` | django-tastypie | Sep 2025 | ACTIVE | Evaluate upstream |
-| `valentt/django-datastream` | Custom | Apr 2017 | DEAD | Major work needed |
-| `valentt/django-rest-framework-gis` | drf-gis | Unknown | STALE | Use upstream |
-| `valentt/drf-ujson-renderer` | drf-ujson | Unknown | STALE | Replace with orjson |
-| `valentt/pyScss` | pyScss | Unknown | STALE | Use libsass/dart-sass |
+| `old fork django-tastypie` | django-tastypie | Sep 2025 | ACTIVE | Evaluate upstream |
+| `old fork django-datastream` | Custom | Apr 2017 | DEAD | Major work needed |
+| `old fork django-rest-framework-gis` | drf-gis | Unknown | STALE | Use upstream |
+| `old fork drf-ujson-renderer` | drf-ujson | Unknown | STALE | Replace with orjson |
+| `old fork pyScss` | pyScss | Unknown | STALE | Use libsass/dart-sass |
 | `zestedesavoir/django-cors-middleware` | django-cors | Unknown | STALE | Use django-cors-headers |
 | `herzbube/python-aprmd5` | Custom | Unknown | STALE | Find alternative |
 
@@ -479,7 +479,7 @@ These forked repositories require special attention:
 
 This is the most critical custom dependency - a time-series abstraction layer for InfluxDB.
 
-**Location:** https://github.com/valentt/django-datastream
+**Location:** https://github.com/valentt/nodewatcher/tree/master/vendor/django-datastream
 
 **Components:**
 - Time-series data model abstraction

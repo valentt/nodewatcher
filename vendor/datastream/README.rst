@@ -17,7 +17,7 @@ We provide a Django HTTP RESTful interface through django-datastream_ package. Y
 directly in your Django application, or check its source code to learn more how to integrate
 Datastream API into your application.
 
-.. _django-datastream: https://github.com/valentt/django-datastream
+.. _django-datastream: https://github.com/valentt/nodewatcher/tree/master/vendor/django-datastream
 
 For questions and development discussions use `development mailing list`_.
 

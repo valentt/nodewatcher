@@ -490,7 +490,7 @@ nodewatcher/
 ## Documentation
 
 - **Source and documentation**: https://github.com/valentt/nodewatcher
-- **Paper**: https://github.com/valentt/nodewatcher-paper
+- **Paper**: http://arxiv.org/abs/1601.02372
 
 ### Local Documentation
 

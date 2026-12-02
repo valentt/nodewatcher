@@ -36,7 +36,6 @@ if __name__ == '__main__':
         include_package_data=True,
         zip_safe=False,
         dependency_links = [
-            'https://github.com/valentt/ultrajson/tarball/a8f0f0f1010956b27bf0c2cb5e52d85bb84e273a#egg=ujson-1.34',
         ],
         install_requires=[
             'Django>=1.7',

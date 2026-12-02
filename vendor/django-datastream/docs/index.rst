@@ -4,7 +4,7 @@ django-datastream documentation
 This Django_ package provides a RESTful read-only HTTP interface to `time-series  Datastream API`_.
 
 .. _Django: https://www.djangoproject.com/
-.. _time-series  Datastream API: https://github.com/valentt/datastream
+.. _time-series  Datastream API: https://github.com/valentt/nodewatcher/tree/master/vendor/datastream
 
 Contents
 --------
@@ -23,7 +23,7 @@ there_. If you have any questions or if you want to
 discuss the project, use `development mailing list`_.
 
 .. _GitHub: https://github.com/
-.. _there: https://github.com/valentt/django-datastream
+.. _there: https://github.com/valentt/nodewatcher/tree/master/vendor/django-datastream
 .. _development mailing list: https://github.com/valentt/nodewatcher/issues
 
 Indices and Tables
