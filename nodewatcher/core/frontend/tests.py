@@ -58,3 +58,19 @@ class OneMapTest(TestCase):
         self.assertEqual(response['Location'], '/')
         self.assertNotIn('href="/map/"', Client().get('/').content.decode())
         self.assertNotIn('href="/map/"', Client().get('/account/register/complete/').content.decode())
+
+
+class LandingInlineLoginTest(TestCase):
+    """Valent 02.12.2026: log in right on the home page, without a separate page."""
+
+    def test_home_has_login_form_that_logs_in(self):
+        from django.contrib.auth import get_user_model
+        get_user_model().objects.create_user('naslovnica', 'n@example.org', 'Naslovnica-Lozinka-77')
+        client = Client(enforce_csrf_checks=True)
+        page = client.get('/').content.decode()
+        self.assertIn('id="loginPanel"', page)
+        self.assertIn('action="/account/login/"', page)
+        token = client.cookies['csrftoken'].value
+        response = client.post('/account/login/', {'csrfmiddlewaretoken': token, 'username': 'naslovnica', 'password': 'Naslovnica-Lozinka-77', 'next': '/'})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response['Location'], '/')
