@@ -1,0 +1,22 @@
+from django.test import Client, TestCase
+
+
+class FooterBrandingTest(TestCase):
+    """
+    Valent 02.12.2026: wlan slovenija is a dead project; pages say Otvorena mreža instead.
+    """
+
+    def test_footer_names_otvorena_mreza(self):
+        page = Client().get('/account/register/complete/').content.decode()
+        self.assertIn('Otvorena mreža', page)
+        self.assertIn('https://otvorenamreza.eu/', page)
+        self.assertNotIn('wlan slovenija', page)
+        self.assertNotIn('wlan-si.net', page)
+        self.assertNotIn('nodewatcher.net', page)
+
+    def test_wlansi_footer_has_no_dead_links(self):
+        from django.template import loader
+        source = open(loader.get_template('footer.html').origin.name, encoding='utf-8').read()
+        self.assertNotIn('wlan-si.net', source)
+        for template_dir in ('nodewatcher/extra/wlansi/templates/footer.html',):
+            self.assertNotIn('wlan-si.net', open(template_dir, encoding='utf-8').read())

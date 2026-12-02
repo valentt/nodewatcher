@@ -32,8 +32,8 @@ def get_version(version=None):
 
 
 __version__ = get_version()
-__author__ = 'wlan slovenija'
-__contact__ = 'nodewatcher@wlan-si.net'
-__homepage__ = 'https://dev.wlan-si.net/wiki/Nodewatcher'
+__author__ = 'Otvorena mreža (originally wlan slovenija)'
+__contact__ = ''
+__homepage__ = 'https://github.com/valentt/nodewatcher'
 __docformat__ = 'restructuredtext'
 __copyright__ = '2009-2014'

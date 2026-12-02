@@ -8,7 +8,7 @@ from nodewatcher.modules.services.dns.defaults import DnsServers
 from nodewatcher.modules.defaults.network_profile.defaults import NetworkConfiguration
 
 
-# Defaults for wlan slovenija network.
+# Defaults for the Otvorena mreža network.
 registration.point('node.config').add_form_defaults([
     DefaultPlatform(platform='lede'),
     DefaultType(type='wireless'),

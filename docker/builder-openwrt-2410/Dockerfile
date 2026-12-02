@@ -15,7 +15,7 @@
 
 FROM debian:bookworm-slim
 
-LABEL maintainer="nodewatcher@wlan-si.net"
+LABEL maintainer="Otvorena mreža"
 LABEL description="OpenWrt 24.10 ImageBuilder for Nodewatcher"
 
 # Build arguments

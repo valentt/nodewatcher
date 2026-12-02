@@ -673,8 +673,8 @@ LEAFLET_CONFIG = {
 }
 
 NETWORK = {
-    'NAME': 'your network name',
-    'HOME': 'http://example.net',
+    'NAME': 'Otvorena mreža',
+    'HOME': 'https://otvorenamreza.eu/',
     'CONTACT': 'open@example.net',
     'CONTACT_PAGE': 'http://example.net/contact',
     'DESCRIPTION': 'open wireless network in your neighborhood',
