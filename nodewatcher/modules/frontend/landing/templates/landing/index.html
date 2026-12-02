@@ -266,7 +266,6 @@
         </div>
         <nav class="nav">
             <a class="nav-btn active" href="{% url 'main_page' %}">{% trans "Map" %}</a>
-            <a class="nav-btn" href="{% url 'MapComponent:map' %}">{% trans "Detailed Map" %}</a>
             <a class="nav-btn" href="{% url 'ListComponent:list' %}">{% trans "Nodes" %}</a>
             <a class="nav-btn" href="/api/v3/">API</a>
             {% if user.is_authenticated %}

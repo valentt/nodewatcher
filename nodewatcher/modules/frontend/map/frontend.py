@@ -19,7 +19,7 @@ components.pool.register(MapComponent)
 
 components.menus.get_menu('main_menu').add(components.MenuEntry(
     label=components.ugettext_lazy("Map"),
-    url=urlresolvers.reverse_lazy('MapComponent:map'),
+    url=urlresolvers.reverse_lazy('main_page'),
 ))
 
 components.partials.register(components.Partial('map_partial'))

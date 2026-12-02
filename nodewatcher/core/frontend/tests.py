@@ -47,3 +47,14 @@ class NoLanguageMenuTest(TestCase):
         for path in ('/', '/account/register/'):
             page = Client().get(path).content.decode()
             self.assertNotIn('id="langDropdown"', page, path)
+
+
+class OneMapTest(TestCase):
+    """Valent 02.12.2026: one map only, the modern one on the home page."""
+
+    def test_old_map_redirects_home_and_no_detailed_map_link(self):
+        response = Client().get('/map/')
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response['Location'], '/')
+        self.assertNotIn('href="/map/"', Client().get('/').content.decode())
+        self.assertNotIn('href="/map/"', Client().get('/account/register/complete/').content.decode())
