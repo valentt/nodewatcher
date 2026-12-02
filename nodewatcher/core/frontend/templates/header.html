@@ -10,7 +10,8 @@
             {% endif %}
         {% endblock included_header_logo %}
         {% block included_header_heading %}
-            <a href="{% url "main_page" %}">
+            <a href="{% url "main_page" %}" class="brand">
+            <span class="logo-icon">&#x1F310;</span>
             <div class="network-name">{{ NETWORK.NAME }}</div>
             {% if NETWORK.DESCRIPTION %}
                 <div class="network-description">{{ NETWORK.DESCRIPTION }}</div>

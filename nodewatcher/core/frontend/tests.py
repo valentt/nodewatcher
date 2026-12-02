@@ -74,3 +74,16 @@ class LandingInlineLoginTest(TestCase):
         response = client.post('/account/login/', {'csrfmiddlewaretoken': token, 'username': 'naslovnica', 'password': 'Naslovnica-Lozinka-77', 'next': '/'})
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response['Location'], '/')
+
+
+class ModernThemeTest(TestCase):
+    # Valent 03.12.2026: old pages must look like the home page (dark glass, Inter, logo).
+
+    def test_old_pages_load_modern_theme_and_logo(self):
+        client = Client()
+        for path in ('/list/', '/network/statistics/', '/account/password/reset/'):
+            page = client.get(path).content.decode()
+            self.assertIn('frontend/css/theme.css', page, path)
+            self.assertIn('class="logo-icon"', page, path)
+            # theme must come after every other stylesheet so it wins
+            self.assertGreater(page.rfind('frontend/css/theme.css'), page.rfind('skyline/css/style.css'), path)
