@@ -102,6 +102,7 @@ change or duplicate an existing setup.
 | Wipe an existing install to empty | `docker compose exec web python manage.py nw_reset --yes` |
 | Wipe and get the demo network back | `docker compose exec web python manage.py nw_reset --yes --demo` |
 | Create the demo by hand (e.g. after `NW_DEMO=0`) | `docker compose exec web python manage.py nw_demo --force` |
+| Country networks with IP pools (17 countries) | `docker compose exec web python manage.py nw_countries` (see [docs/ip-numbering.md](docs/ip-numbering.md)) |
 
 `nw_reset` deletes all nodes, projects and IP pools; users are kept. Without
 `--yes` it refuses and deletes nothing. With `NW_DEMO=0` and an empty database
@@ -187,6 +188,7 @@ curl "http://localhost:8000/api/v3/node/?fields=config:core.general&fields=monit
 | Document | Description |
 |----------|-------------|
 | [PYTHON3_MIGRATION.md](PYTHON3_MIGRATION.md) | Python 3 / Django 4.2 migration guide |
+| [docs/ip-numbering.md](docs/ip-numbering.md) | IP numbering by country: the Balkans are the centre of the world |
 | [docs/](docs/) | Technical documentation and feature specs |
 
 ---
