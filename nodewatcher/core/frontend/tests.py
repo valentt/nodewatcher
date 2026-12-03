@@ -97,12 +97,8 @@ class ModernThemeTest(TestCase):
         for purple in ('#6366f1', '#8b5cf6', '#a5b4fc', '#c7d2fe', '99, 102, 241', '139, 92, 246'):
             self.assertNotIn(purple, css)
 
-    def test_home_and_login_pages_are_light_and_not_purple(self):
-        # Valent 03.12.2026: the home page, login and registration too, no AI purple, no dark map.
-        client = Client()
-        for path in ('/', '/account/login/', '/account/register/'):
-            page = client.get(path).content.decode().lower()
-            self.assertIn('--bg-primary: #f6f7f9', page, path)
-            self.assertNotIn('dark_all', page, path)
-            for purple in ('#6366f1', '#8b5cf6', '99, 102, 241', '99,102,241', '139, 92, 246'):
-                self.assertNotIn(purple, page, path)
+    def test_home_page_stays_dark(self):
+        # Valent 04.12.2026: the dark home page was good, only the pages after login are light.
+        page = Client().get('/').content.decode().lower()
+        self.assertIn('dark_all', page)
+        self.assertNotIn('--bg-primary: #f6f7f9', page)
