@@ -1,7 +1,7 @@
 /*
  * Otvorena mreža modern theme (Valent 03.12.2026).
  * Same look as the home page (landing/index.html) and the login/registration pages:
- * light background, white cards, Inter font, green accent (Valent 03.12.2026: dark unreadable, no AI purple).
+ * light background, white cards, Inter font, sky blue accent (Valent 04.12.2026: green is not the Otvorena mreza colour; 03.12.2026: dark unreadable, no AI purple).
  * Loaded last in plain.html, so it overrides Bootstrap 3 and the old skyline header.
  */
 
@@ -12,10 +12,10 @@
     --bg-glass: #ffffff;
     --bg-glass-strong: #f1f3f5;
     --border-glass: #d9dee4;
-    --accent: #0b6e4f;
-    --accent-hover: #095c42;
-    --accent-soft: rgba(11, 110, 79, 0.10);
-    --accent-glow: rgba(11, 110, 79, 0.25);
+    --accent: #0ea5e9;
+    --accent-hover: #0284c7;
+    --accent-soft: rgba(14, 165, 233, 0.10);
+    --accent-glow: rgba(14, 165, 233, 0.25);
     --success: #15803d;
     --warning: #b45309;
     --danger: #b91c1c;
@@ -269,7 +269,7 @@ section.messages { margin-bottom: 20px; }
 }
 .table-striped > tbody > tr:nth-of-type(odd) { background: rgba(17, 24, 39, 0.02); }
 .table-hover > tbody > tr:hover,
-.table > tbody > tr:hover { background: rgba(11, 110, 79, 0.06); }
+.table > tbody > tr:hover { background: rgba(14, 165, 233, 0.06); }
 .table-bordered, .table-bordered > thead > tr > th, .table-bordered > tbody > tr > td {
     border-color: var(--border-glass) !important;
 }

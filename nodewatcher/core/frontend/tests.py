@@ -97,6 +97,14 @@ class ModernThemeTest(TestCase):
         for purple in ('#6366f1', '#8b5cf6', '#a5b4fc', '#c7d2fe', '99, 102, 241', '139, 92, 246'):
             self.assertNotIn(purple, css)
 
+    def test_theme_accent_is_sky_blue_not_green(self):
+        # Valent 04.12.2026: green is not the Otvorena mreza colour, sky blue is.
+        import os
+        css = open(os.path.join(os.path.dirname(__file__), 'static', 'frontend', 'css', 'theme.css'), encoding='utf-8').read().lower()
+        self.assertIn('--accent: #0ea5e9', css)
+        for green in ('#0b6e4f', '#095c42', '11, 110, 79'):
+            self.assertNotIn(green, css)
+
     def test_home_page_stays_dark(self):
         # Valent 04.12.2026: the dark home page was good, only the pages after login are light.
         page = Client().get('/').content.decode().lower()
