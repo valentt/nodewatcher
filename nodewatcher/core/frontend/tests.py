@@ -87,3 +87,12 @@ class ModernThemeTest(TestCase):
             self.assertIn('class="logo-icon"', page, path)
             # theme must come after every other stylesheet so it wins
             self.assertGreater(page.rfind('frontend/css/theme.css'), page.rfind('skyline/css/style.css'), path)
+
+    def test_theme_is_light_and_not_purple(self):
+        # Valent 03.12.2026: dark is unreadable, and purple is the AI cliche.
+        import os
+        css = open(os.path.join(os.path.dirname(__file__), 'static', 'frontend', 'css', 'theme.css'), encoding='utf-8').read().lower()
+        self.assertIn('--bg-primary: #f6f7f9', css)
+        self.assertIn('--text-primary: #111827', css)
+        for purple in ('#6366f1', '#8b5cf6', '#a5b4fc', '#c7d2fe', '99, 102, 241', '139, 92, 246'):
+            self.assertNotIn(purple, css)
