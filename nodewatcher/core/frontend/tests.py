@@ -110,3 +110,25 @@ class ModernThemeTest(TestCase):
         page = Client().get('/').content.decode().lower()
         self.assertIn('dark_all', page)
         self.assertNotIn('--bg-primary: #f6f7f9', page)
+
+
+class DemoModeTest(TestCase):
+    """
+    Valent 04.12.2026: while the network has no nodes the home page shows a simulated demo
+    network, clearly marked DEMO (blinking in the header) so nobody thinks it is real;
+    one click turns it off and shows the empty map. With real nodes there is no demo.
+    """
+
+    def test_empty_network_offers_demo_clearly_marked(self):
+        page = Client().get('/').content.decode()
+        self.assertIn('var NW_DEMO_AVAILABLE = true;', page)
+        self.assertIn('id="demoBadge"', page)
+        self.assertIn('id="demoBanner"', page)
+        self.assertIn('id="demoToggle"', page)
+        self.assertIn('nwDemoOff', page)
+
+    def test_network_with_a_node_has_no_demo(self):
+        from nodewatcher.core import models as core_models
+        core_models.Node().save()
+        page = Client().get('/').content.decode()
+        self.assertIn('var NW_DEMO_AVAILABLE = false;', page)

@@ -71,6 +71,29 @@
             color: var(--bg-primary); padding: 4px 8px; border-radius: 20px; margin-left: 8px;
         }
 
+        /* Demo mode (Valent 04.12.2026): must never look like a real network. */
+        .demo-badge {
+            display: none; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+            background: var(--danger); color: #fff; padding: 5px 10px; border-radius: 20px;
+            margin-left: 8px; border: none; cursor: pointer; animation: demo-blink 1s steps(2, start) infinite;
+        }
+        @keyframes demo-blink { to { visibility: hidden; } }
+        body.demo-on .demo-badge { display: inline-block; }
+        body.demo-on .logo-badge { display: none; }
+        .demo-banner {
+            display: none; position: fixed; top: 110px; left: 50%; transform: translateX(-50%);
+            z-index: 20; max-width: 640px; padding: 12px 18px; border-radius: 12px;
+            background: rgba(239, 68, 68, 0.92); color: #fff; font-size: 14px; line-height: 1.4;
+            text-align: center; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+        .demo-banner button {
+            margin-left: 10px; padding: 4px 10px; border-radius: 8px; border: 1px solid #fff;
+            background: transparent; color: #fff; font-weight: 600; cursor: pointer;
+        }
+        body.demo-on .demo-banner { display: block; }
+        .demo-toggle { display: none; }
+        body.demo-available .demo-toggle { display: inline-block; }
+
         .nav { display: flex; gap: 8px; align-items: center; }
         .nav-btn {
             padding: 10px 20px; border: none; background: transparent;
@@ -281,11 +304,13 @@
             <div class="logo-icon">&#x1F310;</div>
             <span class="logo-text">{{ NETWORK.NAME|default:"Otvorena mreza" }}</span>
             <span class="logo-badge">{% trans "LIVE" %}</span>
+            <button type="button" class="demo-badge" id="demoBadge" onclick="setDemo(false)" title="{% trans 'Simulated network, not real. Click to turn off.' %}">{% trans "DEMO MODE" %}</button>
         </div>
         <nav class="nav">
             <a class="nav-btn active" href="{% url 'main_page' %}">{% trans "Map" %}</a>
             <a class="nav-btn" href="{% url 'ListComponent:list' %}">{% trans "Nodes" %}</a>
             <a class="nav-btn" href="/api/v3/">API</a>
+            <button type="button" class="nav-btn demo-toggle" id="demoToggle" onclick="setDemo(!demoOn)">{% trans "Demo" %}: <span id="demoToggleState">-</span></button>
             {% if user.is_authenticated %}
             <a class="nav-btn" href="{% url 'AccountsComponent:user_account' %}">{{ user.username }}</a>
             <a class="nav-btn" href="{% url 'AccountsComponent:auth_logout' %}">{% trans "Logout" %}</a>
@@ -404,7 +429,16 @@
         <a class="btn btn-primary" href="{% url 'AccountsComponent:registration_register' %}">{% trans "Register" %}</a>
     </div>
 
+    <div class="demo-banner" id="demoBanner">
+        {% trans "DEMO MODE: this is a simulated network to show how nodewatcher works. These nodes do not exist; the Otvorena mreža network has no nodes yet." %}
+        <button type="button" onclick="setDemo(false)">{% trans "Show the real (empty) map" %}</button>
+    </div>
+
     <script>
+    // Valent 04.12.2026: demo only while there is not a single real node.
+    var NW_DEMO_AVAILABLE = {% if demo_available %}true{% else %}false{% endif %};
+    var demoOn = false;
+
     // Translations object for JavaScript
     var i18n = {
         online: "{% trans 'Online' %}",
@@ -419,7 +453,14 @@
         sec: "{% trans 'sec' %}",
         min: "{% trans 'min' %}",
         h: "{% trans 'h' %}",
-        d: "{% trans 'd' %}"
+        d: "{% trans 'd' %}",
+        on: "{% trans 'on' %}",
+        off: "{% trans 'off' %}",
+        demoStats: "{% trans 'Simulated demo numbers' %}",
+        demoUp: "{% trans 'came online (demo)' %}",
+        demoDown: "{% trans 'went offline (demo)' %}",
+        demoClients: "{% trans 'has 12 new clients (demo)' %}",
+        demoNode: "{% trans 'Demo node, does not exist' %}"
     };
 
     var map, markers = {}, nodes = {}, selectedNodeId = null;
@@ -468,7 +509,80 @@
         map.on('load', loadNetworkData);
     }
 
+    // ---- Demo mode: simulated network, clearly marked, never mixed with real data ----
+    var DEMO_PLACES = [
+        ['Zagreb', 15.9819, 45.8150], ['Zagreb Trešnjevka', 15.9550, 45.7990], ['Zagreb Dubrava', 16.0560, 45.8300],
+        ['Velika Gorica', 16.0750, 45.7120], ['Samobor', 15.7110, 45.8010], ['Zaprešić', 15.8070, 45.8570],
+        ['Karlovac', 15.5550, 45.4870], ['Sisak', 16.3780, 45.4660], ['Varaždin', 16.3370, 46.3040],
+        ['Čakovec', 16.4330, 46.3840], ['Koprivnica', 16.8350, 46.1630], ['Bjelovar', 16.8420, 45.8990],
+        ['Osijek', 18.6950, 45.5550], ['Vukovar', 18.9990, 45.3510], ['Slavonski Brod', 18.0160, 45.1600],
+        ['Požega', 17.6850, 45.3400], ['Rijeka', 14.4420, 45.3270], ['Opatija', 14.3050, 45.3380],
+        ['Pula', 13.8500, 44.8670], ['Rovinj', 13.6380, 45.0810], ['Gospić', 15.3750, 44.5460],
+        ['Zadar', 15.2310, 44.1190], ['Šibenik', 15.8950, 43.7350], ['Split', 16.4400, 43.5080],
+        ['Makarska', 17.0180, 43.2970], ['Dubrovnik', 18.0940, 42.6510]
+    ];
+
+    function demoEnabled() {
+        if (!NW_DEMO_AVAILABLE) return false;
+        try { return localStorage.getItem('nwDemoOff') !== '1'; } catch (e) { return true; }
+    }
+
+    function setDemo(on) {
+        try { if (on) localStorage.removeItem('nwDemoOff'); else localStorage.setItem('nwDemoOff', '1'); } catch (e) {}
+        window.location.reload();
+    }
+
+    function loadDemoNetwork() {
+        var bounds = new maplibregl.LngLatBounds(), online = 0, edges = [];
+        DEMO_PLACES.forEach(function(p, i) {
+            var status = (i % 9 === 4) ? 'down' : ((i % 7 === 3) ? 'warning' : 'up');
+            var nd = { id: 'demo-' + i, name: 'DEMO ' + p[0], type: 'demo', status: status,
+                coords: [p[1], p[2]], demo: true, clients: 3 + (i * 7) % 40, uptime: 86400 * (1 + i % 30) + 3600 * (i % 24) };
+            nodes[nd.id] = nd;
+            addNodeMarker(nd); bounds.extend(nd.coords);
+            if (status === 'up') online++;
+        });
+        // link every node to its two nearest neighbours (each pair once)
+        var seen = {};
+        DEMO_PLACES.forEach(function(p, i) {
+            DEMO_PLACES.map(function(q, j) { return [Math.pow(p[1] - q[1], 2) + Math.pow(p[2] - q[2], 2), j]; })
+                .filter(function(d) { return d[1] !== i; })
+                .sort(function(a, b) { return a[0] - b[0]; }).slice(0, 2)
+                .forEach(function(d) {
+                    var key = Math.min(i, d[1]) + '-' + Math.max(i, d[1]);
+                    if (!seen[key]) { seen[key] = true; edges.push({ f: 'demo-' + i, t: 'demo-' + d[1] }); }
+                });
+        });
+        drawLinks(edges);
+        document.getElementById('nodes-online').textContent = online;
+        document.getElementById('nodes-total').textContent = DEMO_PLACES.length;
+        document.getElementById('links-count').textContent = edges.length;
+        document.getElementById('nodes-change').textContent = i18n.demoStats;
+        var list = document.getElementById('activity-list');
+        list.innerHTML = '';
+        [['DEMO Split', i18n.demoUp, 'online', '&#x1F7E2;', 120], ['DEMO Osijek', i18n.demoClients, 'update', '&#x1F4E1;', 180],
+         ['DEMO Gospić', i18n.demoDown, 'offline', '&#x1F534;', 900]].forEach(function(ev) {
+            var item = document.createElement('div');
+            item.className = 'activity-item';
+            item.innerHTML = '<div class="activity-icon ' + ev[2] + '">' + ev[3] + '</div>' +
+                '<div class="activity-text"><strong>' + ev[0] + '</strong> ' + ev[1] + '</div>' +
+                '<div class="activity-time">' + ev[4] / 60 + ' ' + i18n.min + '</div>';
+            list.appendChild(item);
+        });
+        map.fitBounds(bounds, { padding: 80, maxZoom: 8 });
+        document.getElementById('loading').style.display = 'none';
+    }
+
     function loadNetworkData() {
+        if (NW_DEMO_AVAILABLE) document.body.classList.add('demo-available');
+        demoOn = demoEnabled();
+        var st = document.getElementById('demoToggleState');
+        if (st) st.textContent = demoOn ? i18n.on : i18n.off;
+        if (demoOn) {
+            document.body.classList.add('demo-on');
+            loadDemoNetwork();
+            return;
+        }
         fetch('/api/v1/stream/?format=json&tags__module=topology&limit=1')
             .then(function(r) { return r.json(); })
             .then(function(data) {
@@ -621,6 +735,17 @@
         var statusEl = document.getElementById('nodeStatus'), statusText = document.getElementById('nodeStatusText');
         if (node.status === 'up') { statusEl.className = 'node-status'; statusText.textContent = i18n.online; }
         else { statusEl.className = 'node-status offline'; statusText.textContent = i18n.offline; }
+
+        if (node.demo) {
+            document.getElementById('nodeType').textContent = i18n.demoNode;
+            document.getElementById('nodeProject').textContent = 'DEMO';
+            document.getElementById('nodeUptime').textContent = formatUptime(node.uptime);
+            document.getElementById('nodeClients').textContent = node.clients;
+            document.getElementById('nodeDetailsLink').style.display = 'none';
+            document.getElementById('nodeEditLink').style.display = 'none';
+            document.getElementById('nodePanel').classList.add('active');
+            return;
+        }
 
         fetch('/api/v3/node/' + nodeId + '/?format=json&fields=config:core.project&fields=monitoring:system.status&fields=monitoring:network.clients')
             .then(function(r) { return r.json(); })
